@@ -6,16 +6,15 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Download ngrok
+      - name: Setup RDP with ngrok
         run: |
           Invoke-WebRequest https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-stable-windows-amd64.zip -OutFile ngrok.zip
-          Expand-Archive ngrok.zip
-          ./ngrok.exe authtoken 3Ns8usx8d3p2dMbEGhyog_2h1bs6rVvRW8TAiEtpfPg
+          Expand-Archive ngrok.zip -DestinationPath .
+          .\ngrok.exe authtoken 3Ns8usx8d3p2dMbEGhyog_2h1bs6rVvRW8TAiEtpfPg
 
-      - name: Enable RDP
-        run: |
           net user kamel123 MyStrong123 /add
           net localgroup administrators kamel123 /add
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name 'fDenyTSConnections' -Value 0
           Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          ./ngrok.exe tcp 3389
+
+          .\ngrok.exe tcp 3389
